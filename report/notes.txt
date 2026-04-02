@@ -1,0 +1,83 @@
+=== BASIC FILES ===
+- Main code file: tictactoe.py
+- Readme: README.md
+- Other info file: GAME_INFO.md
+
+=== OBSERVED FEATURES ===
+- Create account
+- Login
+- Play vs another user
+- Save game
+- Load game
+- View scoreboard
+- Logout
+
+=== FILES/FOLDERS CREATED DURING RUN ===
+-
+
+=== IMPORTANT FUNCTIONS ===
+- _init_db
+- _init_savegame_folder
+- _hash_password
+- create_account
+- authenticate_user
+- save_game
+- load_game
+- end_game
+- get_scoreboard
+- show_create_account
+- show_login
+- show_opponent_dialog
+- show_load_game_dialog
+- on_save_game
+
+=== FIRST SECURITY RED FLAGS ===
+- MD5 used for password hashing
+- local SQLite database file
+- JSON save files stored locally
+- possible file tampering risk
+- no clear access control on saved games
+
+
+
+
+=== DATABASE FINDINGS ===
+- passwords stored using MD5 (weak)
+- no salt used
+- vulnerable to brute force / rainbow tables
+- database stored locally → can be accessed/tampered
+
+=== INPUT VALIDATION ISSUES ===
+- usernames accept invalid input (e.g. ')
+- SQL-like input accepted (' OR 1=1 --)
+- no sanitisation or validation rules
+
+=== FILE STORAGE ISSUES ===
+- savegames stored as JSON files locally
+- files are editable → tampering possible
+- no integrity check when loading game
+
+=== AUTHENTICATION ISSUES ===
+- weak password hashing (MD5)
+- no password complexity enforcement
+- no account lockout or protection
+
+=== TAMPERING TEST RESULTS ===
+- JSON save file can be edited manually
+- changing current_player affects gameplay
+- changing player_x allows impersonation
+- no validation or integrity checks when loading
+
+=== ERROR HANDLING ===
+- system shows generic error messages (e.g. "Save game not found")
+- no logging or audit trail
+
+=== TRUST BOUNDARY INSIGHT ===
+- user input → application (no validation)
+- application → local file system (no protection)
+- application → database (sensitive data stored locally)
+
+=== FINAL OBSERVATIONS ===
+- application trusts all local data (DB + JSON)
+- no protection against local attacker
+- no encryption or integrity checking
